@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEH Dataset - Ningbo Eye Hospital Ultra-Widefield Fundus Images</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 40px 50px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            font-weight: 600;
+        }
+
+        .description {
+            text-align: justify;
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .category-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .category-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .category-abbr {
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        .category-count {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .notice {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+            color: #856404;
+            font-style: italic;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NEH Dataset</h1>
+            <p class="subtitle">Ningbo Eye Hospital Ultra-Widefield Fundus Images</p>
+        </header>
+
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">About the Dataset</h2>
+                <p class="description">
+                    The Ningbo Eye Hospital (NEH) dataset comprises ultra-widefield fundus images captured using the Optos camera and includes the following nine categories: diabetic retinopathy (DR), age-related macular degeneration (AMD), glaucoma, retinal artery occlusion (RAO), retinal vein occlusion (RVO), lattice degeneration (LD), retinal break (RB), retinal detachment (RD), and healthy retina. With the exception of RAO—a rare disease represented by only 42 images—each of the remaining categories contains 200 images.
+                </p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1,642</span>
+                    <span class="stat-label">Total Images</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">UWF</span>
+                    <span class="stat-label">Optos Camera</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Disease Categories</h2>
+                <div class="categories">
+                    <div class="category-item">
+                        <div class="category-name">Diabetic Retinopathy</div>
+                        <div class="category-abbr">DR</div>
+                        <div class="category-count">200 images</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-name">Age-Related Macular Degeneration</div>
+                        <div class="category-abbr">AMD</div>
+                        <div class="category-count">200 images</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-name">Glaucoma</div>
+                        <div class="category-abbr">Glaucoma</div>
+                        <div class="category-count">200 images</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-name">Retinal Artery Occlusion</div>
+                        <div class="category-abbr">RAO</div>
+                        <div class="category-count">42 images (rare disease)</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-name">Retinal Vein Occlusion</div>
+                        <div class="category-abbr">RVO</div>
+                        <div class="category-count">200 images</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-name">Lattice Degeneration</div>
+                        <div class="category-abbr">LD</div>
+                        <div class="category-count">200 images</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-name">Retinal Break</div>
+                        <div class="category-abbr">RB</div>
+                        <div class="category-count">200 images</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-name">Retinal Detachment</div>
+                        <div class="category-abbr">RD</div>
+                        <div class="category-count">200 images</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-name">Healthy Retina</div>
+                        <div class="category-abbr">Normal</div>
+                        <div class="category-count">200 images</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h2 style="margin-bottom: 10px;">Download Dataset</h2>
+                <p style="opacity: 0.95;">Access the complete NEH dataset</p>
+                <a href="https://pan.baidu.com/s/1yiN8P7pFzJQnFLpe7IqK5Q" class="download-btn" target="_blank">
+                    Download<br>(Password: NOT RELEASED YET)
+                </a>
+                <div class="notice">
+                    <strong>Note:</strong> The dataset will be fully released to the public after the publication of the associated research paper.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Ningbo Eye Hospital. All rights reserved.</p>
+            <p>For research and academic purposes only.</p>
+        </footer>
+    </div>
+</body>
+</html>
